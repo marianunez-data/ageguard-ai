@@ -1,7 +1,7 @@
 project:
   name: AgeGuard AI
   version: 1.0.0
-base_dir: /home/hkr-t/DS_ENVIRONMENT/projects/Artificial-vision-project
+base_dir: .   # resolved relative to the project root
 model:
   name: efficientnetv2_s
   pretrained: true

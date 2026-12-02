@@ -17,6 +17,11 @@ CFG = load_config(YAML_PATH)
 
 ONNX_PATH = CFG.base_dir / "models" / "onnx" / "ageguard_v1.onnx"
 
+pytestmark = pytest.mark.skipif(
+    not ONNX_PATH.exists(),
+    reason="ONNX model not found; CI downloads it from the Hugging Face Space",
+)
+
 
 @pytest.fixture
 def predictor():
@@ -41,13 +46,13 @@ def test_predict_from_array(predictor):
     assert 0 <= result["predicted_age"] <= 100
 
 
-def test_predict_from_file(predictor):
-    """Prediction works from file path."""
-    import pandas as pd
+def test_predict_from_file(predictor, tmp_path):
+    """Prediction works from a file path."""
+    from PIL import Image
 
-    df = pd.read_csv(CFG.base_dir / "data" / "labels_split.csv")
-    test_file = df[df["split"] == "test"].iloc[0]["file_name"]
-    result = predictor.predict(str(CFG.processed_dir / test_file))
+    img_path = tmp_path / "face.jpg"
+    Image.fromarray(np.random.randint(0, 255, (224, 224, 3), dtype=np.uint8)).save(img_path)
+    result = predictor.predict(str(img_path))
     assert "predicted_age" in result
     assert result["alert_level"] in ["RED", "YELLOW", "GREEN"]
 

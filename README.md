@@ -1,8 +1,8 @@
-# AgeGuard AI — Automated Age Verification System
+# AgeGuard AI: Automated Age Verification System
 
 > Deep learning-powered age estimation for regulated retail environments. Real-time facial analysis with a three-tier alert system BLOCK/VERIFY/APPROVED for compliance at point of sale.
 
-![CI — AgeGuard AI](https://github.com/marianunez-data/AgeGuard-AI/actions/workflows/ci.yml/badge.svg) ![MAE](https://img.shields.io/badge/MAE-5.02-blue) ![API](https://img.shields.io/badge/API-live-brightgreen) ![Dashboard](https://img.shields.io/badge/Dashboard-live-brightgreen)
+![CI, AgeGuard AI](https://github.com/marianunez-data/AgeGuard-AI/actions/workflows/ci.yml/badge.svg) ![MAE](https://img.shields.io/badge/MAE-5.02-blue) ![API](https://img.shields.io/badge/API-live-brightgreen) ![Dashboard](https://img.shields.io/badge/Dashboard-live-brightgreen)
 
 ### [Live Demo](https://huggingface.co/spaces/marianunez-data/AgeGuard-AI) | [Dashboard](https://ageguard-ai-dashboard.streamlit.app) | [API](https://ageguard-ai.onrender.com/docs)
 
@@ -70,7 +70,7 @@ AgeGuard-AI/
 │   ├── train.py            # Training loop with crash recovery
 │   ├── inference.py        # ONNX production inference + alert system
 │   └── api.py              # FastAPI REST endpoint
-├── tests/                  # pytest (21 local tests)
+├── tests/                  # pytest (21 tests: 14 run in CI, 7 need DVC-tracked data)
 ├── Dockerfile              # Production container
 ├── app.py                  # Gradio demo (HuggingFace Spaces)
 ├── streamlit_app.py        # BI dashboard (Streamlit Cloud)
@@ -127,10 +127,10 @@ python -m pytest tests/ -v
 | Architecture     | EfficientNetV2-S (20.34M params) | Balance between accuracy and speed; strong transfer learning from ImageNet                  |
 | Loss function    | HuberLoss (delta=1.0)            | Robust to UTKFace mislabels identified in Phase 3                                           |
 | Face detector    | OpenCV DNN SSD                   | Reliable, pretrained, no additional dependencies                                            |
-| Alert threshold  | 25 years                         | Validated across 8 thresholds — reduces FAR from 28.9% (at 21) to 12.3% with acceptable FRR |
+| Alert threshold  | 25 years                         | Validated across 8 thresholds, reduces FAR from 28.9% (at 21) to 12.3% with acceptable FRR |
 | Export format    | ONNX                             | Cross-platform deployment; ~17ms inference latency                                          |
 | Normalization    | ImageNet stats                   | Dataset pixel distribution within 0.05 of ImageNet means (EDA validated)                    |
-| Face crop margin | 40%                              | Empirical default — adds context around the face bounding box                               |
+| Face crop margin | 40%                              | Empirical default, adds context around the face bounding box                               |
 | Blur handling    | Remove only Lap < 20             | Preserves 18-25 band; removing all 1,385 flagged loses ~24% of critical band                |
 
 ## Data Quality Measures

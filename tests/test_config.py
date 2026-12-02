@@ -3,6 +3,8 @@
 #  Tests for configuration loading and validation.
 # ══════════════════════════════════════════════════════════════════
 import sys
+
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -43,6 +45,10 @@ def test_config_business_params():
     assert cfg.business.alert_threshold > cfg.business.legal_age
 
 
+@pytest.mark.skipif(
+    not load_config(YAML_PATH).images_dir.exists(),
+    reason="Dataset is versioned with DVC; run `dvc pull` first",
+)
 def test_config_paths_exist():
     """Critical directories exist."""
     cfg = load_config(YAML_PATH)

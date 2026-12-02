@@ -5,6 +5,7 @@
 import sys
 from pathlib import Path
 
+import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -41,6 +42,10 @@ def test_model_single_image():
     assert out.shape == torch.Size([1, 1])
 
 
+@pytest.mark.skipif(
+    not (CFG.models_dir / "best_model.pth").exists(),
+    reason="Training checkpoint is versioned with DVC; run `dvc pull` first",
+)
 def test_checkpoint_loads():
     """Best checkpoint loads correctly."""
     model = build_model(CFG)

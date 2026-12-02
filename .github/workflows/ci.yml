@@ -11,11 +11,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install linter
         run: pip install ruff
       - name: Run linter
-        run: ruff check src/ tests/ --ignore E501,F401,E402
+        run: ruff check --select E,F --ignore E501,F401,E402 src/ tests/
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies (CPU)
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install onnx onnxruntime opencv-python-headless Pillow imagehash pandas numpy pydantic PyYAML scikit-learn tqdm pytest
+      - name: Download ONNX model from the Hugging Face Space
+        run: |
+          mkdir -p models/onnx
+          curl -fsSL -o models/onnx/ageguard_v1.onnx https://huggingface.co/spaces/marianunez-data/AgeGuard-AI/resolve/main/models/onnx/ageguard_v1.onnx
+      - name: Run tests
+        run: pytest tests/ -v

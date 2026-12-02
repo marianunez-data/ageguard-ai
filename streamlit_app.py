@@ -282,8 +282,8 @@ with tab4:
             <div class="roi-label">Estimated annual fines avoided per store based on 2 average violations per year at $10K each</div>
         </div>
         <div class="roi">
-            <div class="roi-num">340 hrs</div>
-            <div class="roi-label">Staff hours saved annually. Based on 100 age-restricted transactions per day, 30 seconds per manual check, 79.7% auto-approved: 100 x 0.797 x 30s x 365 days = ~340 hours</div>
+            <div class="roi-num">242 hrs</div>
+            <div class="roi-label">Staff hours saved annually. Based on 100 age-restricted transactions per day, 30 seconds per manual check, 79.7% auto-approved: 100 x 0.797 x 30s x 365 days = ~242 hours</div>
         </div>
         <div class="roi">
             <div class="roi-num">17 ms</div>

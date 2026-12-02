@@ -5,6 +5,7 @@
 import sys
 from pathlib import Path
 
+import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -13,6 +14,11 @@ from dataset import AgeDataset
 
 YAML_PATH = Path(__file__).parent.parent / "configs" / "base_config.yaml"
 CFG = load_config(YAML_PATH)
+
+pytestmark = pytest.mark.skipif(
+    not (CFG.base_dir / "data" / "labels_split.csv").exists(),
+    reason="Dataset is versioned with DVC; run `dvc pull` to run these tests",
+)
 
 
 def test_train_dataset_loads():

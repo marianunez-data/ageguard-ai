@@ -130,10 +130,15 @@ class AgeGuardConfig(BaseModel):
 
 # ── Loader — reads YAML, Pydantic validates on construction ───────
 def load_config(yaml_path: Path) -> AgeGuardConfig:
+    yaml_path = Path(yaml_path)
     with open(yaml_path) as f:
         raw = yaml.safe_load(f)
+    base_dir = Path(raw.get("base_dir", "."))
+    if not base_dir.is_absolute():
+        # configs/ lives one level below the project root
+        base_dir = (yaml_path.resolve().parent.parent / base_dir).resolve()
     return AgeGuardConfig(
-        base_dir=raw["base_dir"],
+        base_dir=base_dir,
         model=ModelCfg(**raw["model"]),
         training=TrainingCfg(**raw["training"]),
         data=DataCfg(**raw["data"]),

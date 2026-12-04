@@ -10,7 +10,7 @@
 
 ## Business Problem
 
-Retail businesses selling age-restricted products face regulatory fines averaging $10,000 per violation when minors are not properly identified. Human verification is inconsistent, employees make errors under pressure during rush hours, shift changes, and high-volume periods. AgeGuard AI automates the first layer of age verification, alerting supervisors when a customer's predicted age falls below the safety threshold.
+Retail businesses selling age-restricted products face regulatory fines when minors are not properly identified (illustrative: $10,000 per violation). Human verification is inconsistent: employees make errors under pressure during rush hours, shift changes, and high-volume periods. AgeGuard AI automates the first layer of age verification, blocking the sale or requesting ID when a customer's predicted age falls below the safety threshold.
 
 ## System Architecture
 ```mermaid
@@ -95,7 +95,8 @@ from src.inference import AgePredictor
 
 predictor = AgePredictor(model_path="models/onnx/ageguard_v1.onnx")
 result = predictor.predict("path/to/face.jpg")
-# {'predicted_age': 22, 'alert_level': 'VERIFY', 'action': 'Request ID'}
+# {'predicted_age': 22.4, 'alert_level': 'YELLOW', 'alert_message': 'VERIFY — Request ID',
+#  'needs_verification': True, 'legal_age': 21, 'alert_threshold': 25}
 ```
 
 ### API call
@@ -170,7 +171,7 @@ python -m pytest tests/ -v
 
 **Deployment:** FastAPI, Gradio, Streamlit, Docker, HuggingFace Spaces
 
-**MLOps:** DVC (data versioning), GitHub Actions (CI/CD), YAML config
+**MLOps:** DVC (data versioning), GitHub Actions (CI), YAML config
 
 ## Author
 
